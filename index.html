@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QATAYONET Host For PS4 505 &amp; 672 &amp; 7.XX - 14.02</title>
+<style>
+body {
+  margin:0; min-height:100vh; padding:0 12px 18px;
+  background-color:#1A1920; color:#FFFFFF;
+  font-family:"Times New Roman", Times, serif;
+}
+button {
+  border:2px solid black; border-radius:10px; width:200px; min-height:43px;
+  text-align:center; padding:6px; margin:6px;
+  box-shadow:0 5px 20px 0 white; background:rgba(0,0,0,0.5);
+  font-family:inherit; font-size:22px; cursor:pointer;
+}
+button:hover {
+  box-shadow:0 5px 50px 0 white; color:white !important;
+  border-radius:10px; background-color:#0F0F53;
+}
+#clock { float:right; margin-right:2.25%; margin-top:18px; font-weight:bold; font-size:28px; color:white; }
+#date { float:left; margin-left:1.25%; margin-top:18px; font-weight:bold; font-size:28px; color:white; }
+#msgs2 {
+  display:block; width:100%; box-sizing:border-box;
+  margin:8px auto 12px; padding:0;
+  font-size:25px; text-align:center; color:white;
+  text-shadow:4px 4px 4px black; min-height:30px;
+}
+.page-title { font-size:25px; text-align:center; color:yellow; text-shadow:4px 4px 4px black; margin:8px 0 12px; }
+.host-menu { text-align:center; max-width:1250px; margin:0 auto; }
+.quick-tools,.firmware-groups,.other-tools,.wobkot-row { display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:2px; margin:8px auto 14px; }
+.wobkot-row { justify-content:center; align-items:center; width:100%; margin:8px auto 10px; }
+.other-tools { width:100%; max-width:1100px; margin-left:auto; margin-right:auto; }
+.other-tools .flex-break { flex-basis:100%; height:0; }
+.group-page { text-align:center; max-width:1250px; margin:0 auto; }
+.group-title { color:yellow; font-size:28px; text-shadow:4px 4px 4px black; margin:10px 0 14px; }
+.group-items { display:flex; flex-wrap:wrap; justify-content:center; max-width:1050px; margin:0 auto; }
+.back-button { color:white; background-color:#333; }
+.section-title { color:yellow; font-size:20px; text-align:center; margin:16px 0 6px; text-shadow:3px 3px 3px black; }
+.content {
+  width:80%; margin:24px auto 0; background:rgba(0,0,0,0.5); color:white;
+  font-size:25px; text-align:center; border-radius:30px; padding:28px 20px;
+  line-height:40px;
+}
+.yellow { color:yellow; }
+.hue {
+  color:white; padding:10px; border-radius:10px; animation:hue 5s linear infinite;
+  -webkit-animation:hue 5s linear infinite; box-shadow:0 0 50px yellow;
+  background:rgba(255,255,0,0.4);
+}
+@keyframes hue {
+  0%{filter:hue-rotate(0deg);} 50%{box-shadow:0 -1px 50px yellow;}
+  100%{filter:hue-rotate(360deg);}
+}
+[hidden] { display:none !important; }
+@media(max-width:650px) {
+  #date,#clock { font-size:18px; }
+  button { width: min(42vw,200px); font-size:17px; }
+  .content { width:90%; font-size:18px; }
+}
+.group-button {
+    color: white;
+}
+.flex-break {
+    flex-basis: 100%;
+    height: 0;
+}
+#msgs2 {
+    clear: both;
+}
+</style>
+<script>
+function showDate() {
+  const d = new Date(), p = n => String(n).padStart(2,'0');
+  document.getElementById('date').textContent = p(d.getDate())+'/'+p(d.getMonth()+1)+'/'+d.getFullYear();
+  document.getElementById('clock').textContent = p(d.getHours())+':'+p(d.getMinutes());
+}
+function showGroup(id) {
+  document.getElementById('main-menu').hidden = true;
+  document.querySelectorAll('.group-page').forEach(el => el.hidden = true);
+  document.getElementById(id).hidden = false;
+  document.getElementById('msgs2').textContent = id.replace('fw-','')+' Group';
+}
+function showMain() {
+  document.querySelectorAll('.group-page').forEach(el => el.hidden = true);
+  document.getElementById('main-menu').hidden = false;
+  document.getElementById('msgs2').textContent = 'Status';
+}
+document.addEventListener('DOMContentLoaded', () => {
+  showDate();
+  setInterval(showDate, 1000);
+
+  // Show the hovered item's description in the existing Status line.
+  // Event delegation also covers links inside firmware groups.
+  document.addEventListener('mouseover', (event) => {
+    const item = event.target.closest('[data-description]');
+    if (item) {
+      document.getElementById('msgs2').textContent = item.dataset.description;
+    }
+  });
+
+  document.addEventListener('mouseout', (event) => {
+    const item = event.target.closest('[data-description]');
+    if (item && !item.contains(event.relatedTarget)) {
+      document.getElementById('msgs2').textContent = 'Status';
+    }
+  });
+});
+</script>
+</head>
+<body>
+<span id="date"></span><span id="clock"></span>
+<h1 class="page-title">QATAYONET Host For PS4 505 &amp; 672 &amp; 7.XX - 14.02</h1>
+<h1 id="msgs2">Status</h1>
+<div class="wobkot-row"><a href="wobkot/index.html" class="host-link" data-description="Wobkot PS4 Host for 9.00 - 14.02 firmware"><button class="host-button" style="width: 300px; font-size:30px;text-align:center;color:#72AD76"><b>Wobkot</b>
+<br><small style="font-size:20px;text-align:center;color:#A8F0AE">PS4: 9.00–14.02</small></button></a>
+</div>
+
+  <div class="other-tools"><a href="r2allpro/index.html" class="host-link" data-description="QATAYONET Auto Exploit GoldHen 2.4b18.13 PS4 5.05 &amp; 6.72 &amp; 7.XX - 14.02 FW Pro"><button class="host-button" style="color:yellow"><b>R2AllPro</b></button></a>
+<a href="r2all/index.html" class="host-link" data-description="QATAYONET auto Exploit + Goldhen 2.4b18.9 + New Webkit PSFree + Lapse For 7.02-9.60 Orginal"><button class="host-button" style="color:yellow"><b>R2All</b></button></a>
+<div class="flex-break"></div>
+</div>
+
+</section>
+<div class="content">
+  <span class="yellow">Designed by :</span>&nbsp;&nbsp;
+  <span class="hue">QATAYONET GAME STATION</span>
+</div>
+</body>
+</html>
